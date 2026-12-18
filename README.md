@@ -42,7 +42,8 @@ All buttons already point to these addresses. The full list (and the GHL page ea
 
 1. **Phone number.** At the top of `build.py`, set `PHONE_DISPLAY` and `PHONE_TEL`, then run `python3 build.py`.
 2. **Photos.** Run `python3 localize_images.py` on your computer while the old WordPress site is still online. It saves every photo into `assets/img/photos/` and rewrites the pages. After that the site no longer needs WordPress.
-3. **Magazine PDFs.** Download every issue from Flipsnack and save them into `assets/magazine/` (see the README there) before cancelling Flipsnack.
+3. **Magazine PDFs.** Issues 4 to 14 are already in `assets/magazine/` (compressed for the web) and open in the built-in page-turning reader on magazine.html. Issues 1 to 3 still link to Yumpu. To add one: save it as `assets/magazine/wow-life-issue-NN.pdf`, add a cover as `assets/magazine/covers/issue-NN.webp`, add a line to `MAGAZINES` in build.py and run `python3 build.py`.
+   The reader needs the site to be served over http(s) (any host works). Opening the HTML file straight from your computer falls back to opening the PDF in a new tab.
 4. **GHL pages.** Build each funnel step listed in `build.py` on go.nadinecollins.com with the same path (for example `/cpc-enroll`). If you choose a different path, change it in `build.py` and run it again.
 5. **Forms.** Replace each form marked `<!-- Replace this form with the GoHighLevel ... form embed -->` with the GHL form embed code.
 6. **Logo.** Ask for a high-resolution PNG or SVG of the DN seal.

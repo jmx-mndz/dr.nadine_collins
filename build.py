@@ -87,21 +87,22 @@ IMG = {
 }
 LOGOS = [WP + "2024/03/LF%d-removebg-preview-150x150.png" % i for i in (1, 2, 3, 4, 5, 6, 7)]
 
+# (issue, label, link, cover, pages, readable_in_site_reader)
 MAGAZINES = [
-    (14, "Latest issue", "assets/magazine/wow-life-issue-14.pdf", WP + "2026/10/P-1-scaled.webp"),
-    (13, "December 2025", "assets/magazine/wow-life-issue-13.pdf", WP + "2026/04/Screenshot-2026-01-07-at-14.35.56-600x780-1.png"),
-    (12, "July 2025", "assets/magazine/wow-life-issue-12.pdf", WP + "2025/08/WOW_Life_July_2025_issue_12_-2-1-1.jpg"),
-    (11, "December 2024", "assets/magazine/wow-life-issue-11.pdf", WP + "2025/01/issue11.jpg"),
-    (10, "June 2024", "assets/magazine/wow-life-issue-10.pdf", WP + "2025/01/issue10-1.jpg"),
-    (9, "December 2023", "assets/magazine/wow-life-issue-09.pdf", WP + "2024/03/WhatsApp-Image-2023-12-22-at-10.03.17-PM.jpeg"),
-    (8, "July 2023", "assets/magazine/wow-life-issue-08.pdf", WP + "2024/03/2023-August.jpeg"),
-    (7, "December 2022", "assets/magazine/wow-life-issue-07.pdf", WP + "2024/03/2023-January.jpeg"),
-    (6, "July 2022", "assets/magazine/wow-life-issue-06.pdf", WP + "2024/03/WhatsApp-Image-2022-07-22-at-9.47.40-PM.jpeg"),
-    (5, "December 2021", "assets/magazine/wow-life-issue-05.pdf", WP + "2024/03/5.jpeg"),
-    (4, "July 2021", "assets/magazine/wow-life-issue-04.pdf", WP + "2024/03/4.jpeg"),
-    (3, "Issue 3", "assets/magazine/wow-life-issue-03.pdf", WP + "2024/03/3-1.jpeg"),
-    (2, "Issue 2", "assets/magazine/wow-life-issue-02.pdf", WP + "2024/03/2.jpeg"),
-    (1, "Issue 1", "assets/magazine/wow-life-issue-01.pdf", WP + "2024/03/1.jpeg"),
+    (14, "July 2026", "assets/magazine/wow-life-issue-14.pdf", "assets/magazine/covers/issue-14.webp", 158, True),
+    (13, "December 2025", "assets/magazine/wow-life-issue-13.pdf", "assets/magazine/covers/issue-13.webp", 132, True),
+    (12, "July 2025", "assets/magazine/wow-life-issue-12.pdf", "assets/magazine/covers/issue-12.webp", 126, True),
+    (11, "December 2024", "assets/magazine/wow-life-issue-11.pdf", "assets/magazine/covers/issue-11.webp", 104, True),
+    (10, "June 2024", "assets/magazine/wow-life-issue-10.pdf", "assets/magazine/covers/issue-10.webp", 98, True),
+    (9, "December 2023", "assets/magazine/wow-life-issue-09.pdf", "assets/magazine/covers/issue-09.webp", 74, True),
+    (8, "July 2023", "assets/magazine/wow-life-issue-08.pdf", "assets/magazine/covers/issue-08.webp", 92, True),
+    (7, "December 2022", "assets/magazine/wow-life-issue-07.pdf", "assets/magazine/covers/issue-07.webp", 88, True),
+    (6, "July 2022", "assets/magazine/wow-life-issue-06.pdf", "assets/magazine/covers/issue-06.webp", 74, True),
+    (5, "December 2021", "assets/magazine/wow-life-issue-05.pdf", "assets/magazine/covers/issue-05.webp", 90, True),
+    (4, "July 2021", "assets/magazine/wow-life-issue-04.pdf", "assets/magazine/covers/issue-04.webp", 40, True),
+    (3, "Issue 3", "https://www.yumpu.com/en/document/read/65162636/wow-life-le-magazine-feminin-issue-3", WP + "2024/03/3-1.jpeg", 0, False),
+    (2, "Issue 2", "https://www.yumpu.com/en/document/view/63086502/magazine-december-issue-final-cut-133-feb-2020", WP + "2024/03/2.jpeg", 0, False),
+    (1, "Issue 1", "https://www.yumpu.com/en/document/view/62736116/wow-life-le-magazine-feminin-2", WP + "2024/03/1.jpeg", 0, False),
 ]
 
 # ---------------------------------------------------------------
@@ -284,7 +285,9 @@ def footer():
   <a class="book" href="contact.html#book">{ical} Book a Call</a>
 </div>
 <button class="back-top" aria-label="Back to top">{iup}</button>
+<script src="assets/js/vendor/lenis.min.js"></script>
 <script src="assets/js/main.js"></script>
+<script src="assets/js/motion.js"></script>
 </body>
 </html>
 """.format(social=social_links(), tel=PHONE_TEL, phone=PHONE_DISPLAY, email=EMAIL, iphone=I["phone"],
@@ -467,6 +470,40 @@ def book_grid(items=BOOKS):
       <div class="book-cover {c}"><span class="series">{s}</span><span class="title">{t}</span><span class="author">Dr. Nadine Collins</span></div>
       <h4>{t}</h4><span>Available on Amazon</span></a>""".format(d=n % 4 + 1, amz=L["amazon"], c=c, s=s, t=t) for n, (c, s, t) in enumerate(items)) + "</div>"
 
+
+R_ICON = {
+    "zoom": svg('<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3M11 8v6M8 11h6"/>'),
+    "full": svg('<path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>'),
+    "close": svg('<path d="M18 6 6 18M6 6l12 12"/>'),
+}
+READER = """
+<div class="reader" id="reader" data-lenis-prevent role="dialog" aria-modal="true" aria-label="Magazine reader" hidden>
+  <div class="reader-top">
+    <div class="reader-title"><img src="assets/img/logo-dn-256.png" alt=""><span></span></div>
+    <div class="reader-tools">
+      <button class="r-btn" data-r="zoom" aria-label="Zoom" title="Zoom">{zoom}</button>
+      <button class="r-btn" data-r="full" aria-label="Full screen" title="Full screen">{full}</button>
+      <a class="r-btn" data-r="download" href="#" download aria-label="Download PDF" title="Download PDF">{dl}</a>
+      <button class="r-btn r-close" data-r="close" aria-label="Close reader" title="Close">{close}</button>
+    </div>
+  </div>
+  <div class="reader-stage">
+    <button class="r-nav r-prev" data-r="prev" aria-label="Previous page">{left}</button>
+    <div class="fbook"><div class="page-slot left"></div><div class="page-slot right"></div><div class="book-spine"></div></div>
+    <button class="r-nav r-next" data-r="next" aria-label="Next page">{right}</button>
+    <div class="reader-loading"><div class="loader-inner small"><svg class="loader-ring spin" viewBox="0 0 200 200"><circle cx="100" cy="100" r="92" fill="none" stroke="rgba(217,162,127,.15)" stroke-width="2"/><circle cx="100" cy="100" r="92" fill="none" stroke="#d9a27f" stroke-width="3" stroke-linecap="round" stroke-dasharray="140 440"/></svg><img src="assets/img/logo-dn-256.png" alt=""></div><span>Opening the magazine&hellip;</span></div>
+  </div>
+  <div class="reader-bottom">
+    <span class="r-count">1 / 1</span>
+    <input class="r-scrub" type="range" min="1" max="1" value="1" aria-label="Go to page">
+    <span class="r-hint">Use &larr; &rarr; keys, click the page edges or swipe</span>
+  </div>
+</div>
+<script src="assets/js/vendor/pdf.min.js" defer></script>
+<script src="assets/js/magazine.js" defer></script>
+""".format(zoom=R_ICON["zoom"], full=R_ICON["full"], close=R_ICON["close"], dl=I["download"], left=I["left"], right=I["right"])
+
+
 # ===============================================================
 # HOME
 # ===============================================================
@@ -488,9 +525,9 @@ home = """
         <a class="btn btn-ghost-light magnetic" href="contact.html#book">Invite Dr. Nadine</a>
       </div>
       <div class="hero-proof hero-in" style="--i:6">
-        <div><strong>90+</strong><span>Countries</span></div>
+        <div><strong><span class="num">100</span><small>s</small></strong><span>Global stages</span></div>
         <div><strong>Ph.D.</strong><span>Education</span></div>
-        <div><strong>8&times;</strong><span>Best-selling author</span></div>
+        <div><strong><span class="num">20</span>+</strong><span>Books published</span></div>
       </div>
     </div>
   </div>
@@ -508,9 +545,9 @@ home = """
   <div class="container">
     <div class="stats reveal">
       <div class="stat"><strong>Ph.D.</strong><span>Educational Administration</span></div>
-      <div class="stat"><strong>90+</strong><span>Countries Visited</span></div>
-      <div class="stat"><strong>3</strong><span>International TV Networks</span></div>
-      <div class="stat"><strong>1000s</strong><span>Women Empowered</span></div>
+      <div class="stat"><strong><span class="num">100</span><small>s</small></strong><span>Stages Worldwide</span></div>
+      <div class="stat"><strong><span class="num">20</span>+</strong><span>Books Published</span></div>
+      <div class="stat"><strong><span class="num">1000</span><small>s</small></strong><span>Women Empowered</span></div>
     </div>
   </div>
 </section>
@@ -522,7 +559,7 @@ home = """
       <span class="eyebrow">Meet Dr. Nadine</span>
       <h2>Prayer is the assignment. <em class="script">Purpose</em> is the fruit.</h2>
       <p>Combining proven strategies from psychology with spiritual and Biblical truth, Dr. Nadine Collins helps people build a prayer life that actually works, gain clarity on God's vision for their lives and break through the Mentally Constructed Glass Ceiling&trade;.</p>
-      <p>She has taught on 3ABN, Hope Channel Kenya and Destiny TV South Africa, launched the first online Certified Prayer Counselor class, and empowered thousands of women through her speaking, books and coaching.</p>
+      <p>She has taught on two international networks, 3ABN and Hope Channel Kenya, and on Destiny TV in South Africa. She has published more than 20 books, launched the first online Certified Prayer Counselor class, and empowered thousands of women through her speaking, books and coaching.</p>
       <p class="quote-pull">&ldquo;If you hang out with me long enough, I will brainwash you into believing that you can do anything!&rdquo;</p>
       <a class="btn btn-primary" href="about.html">Read Her Story {arrow}</a>
     </div>
@@ -617,16 +654,21 @@ home = """
   </div>
 </section>
 
-<section class="section">
+<section class="section mag-home">
   <div class="container mag-feature">
-    <a class="mag reveal" href="{mag_link}" target="_blank" rel="noopener"><div class="mag-cover"><img src="{mag_img}" alt="WOW Life magazine latest issue" loading="lazy"><span class="ribbon">New</span></div></a>
+    <div class="cover-fan reveal" data-cursor="Read">
+      <a href="magazine.html#issue-12" class="fan-card f3" aria-label="Read Issue 12"><img src="{c12}" alt="WOW Life Issue 12 cover" loading="lazy"></a>
+      <a href="magazine.html#issue-13" class="fan-card f2" aria-label="Read Issue 13"><img src="{c13}" alt="WOW Life Issue 13 cover" loading="lazy"></a>
+      <a href="magazine.html#issue-14" class="fan-card f1" aria-label="Read Issue 14"><img src="{c14}" alt="WOW Life Issue 14 cover" loading="lazy"><span class="ribbon">New</span></a>
+    </div>
     <div class="reveal d2">
       <span class="eyebrow">WOW Life: Le Magazine F&eacute;minin</span>
-      <h2>An international digital magazine for purpose-driven Christian women</h2>
-      <p>Stories, faith and strategy to help you build successful businesses, brands and ministries aligned with God's will, and step out of the shadows into your true identity.</p>
-      <div class="btn-row"><a class="btn btn-primary" href="{mag_link}" target="_blank" rel="noopener">Read Issue 14 {arrow}</a><a class="btn btn-outline" href="magazine.html">All Issues</a></div>
+      <h2>An international digital magazine for <em>purpose-driven</em> Christian women</h2>
+      <p>Stories, faith and strategy to help you build successful businesses, brands and ministries aligned with God's will. Read every issue right here, page by page.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="magazine.html#issue-14">Read Issue 14 {arrow}</a><a class="btn btn-outline" href="magazine.html">Browse the Archive</a></div>
     </div>
   </div>
+  <div class="cover-ribbon" aria-hidden="true"><div class="cover-ribbon-track">{ribbon}{ribbon}</div></div>
 </section>
 
 <section class="section bg-cream">
@@ -663,7 +705,8 @@ home = """
            ipray=I["pray"], imic=I["mic"], ibook=I["book"], icompass=I["compass"], iheart=I["heart"],
            cpc_img=IMG["cpc"], programs=program_cards(), slider=slider(TESTIMONIALS),
            resources=resource_cards(RESOURCES[:2] + RESOURCES[3:4] + RESOURCES[2:3] + RESOURCES[4:5]),
-           mag_link=MAGAZINES[0][2], mag_img=MAGAZINES[0][3],
+           c12=MAGAZINES[2][3], c13=MAGAZINES[1][3], c14=MAGAZINES[0][3],
+           ribbon="".join('<a href="magazine.html#issue-%02d" tabindex="-1"><img src="%s" alt="" loading="lazy"></a>' % (m[0], m[3]) for m in MAGAZINES if m[5]),
            b1=L["blog1"], b2=L["blog2"], b3=L["blog3"], b1i=IMG["blog1"], b2i=IMG["blog2"], b3i=IMG["blog3"],
            fb=L["facebook"], ig=L["instagram"], yt=L["youtube"], li=L["linkedin"],
            ifb=I["facebook"], iig=I["instagram"], iyt=I["youtube"], ili=I["linkedin"], newsletter=newsletter())
@@ -694,9 +737,9 @@ about = page_hero("About Dr. Nadine", "A woman with a ministry and a message for
   <div class="container">
     <div class="stats reveal">
       <div class="stat"><strong>Ph.D.</strong><span>Education</span></div>
-      <div class="stat"><strong>90+</strong><span>Countries Visited</span></div>
-      <div class="stat"><strong>8x</strong><span>Best-Selling Author</span></div>
-      <div class="stat"><strong>3</strong><span>TV Networks</span></div>
+      <div class="stat"><strong><span class="num">100</span><small>s</small></strong><span>Stages Worldwide</span></div>
+      <div class="stat"><strong><span class="num">20</span>+</strong><span>Books Published</span></div>
+      <div class="stat"><strong><span class="num">2</span></strong><span>International TV Networks</span></div>
     </div>
   </div>
 </section>
@@ -710,10 +753,10 @@ about = page_hero("About Dr. Nadine", "A woman with a ministry and a message for
     <div class="features">
       <div class="feature reveal d1"><span class="icon">{icap}</span><div><h4>Ph.D. in Education</h4><p>Administration in Higher Education, with a dissertation focus on women leaders in higher education. Master's in Educational Psychology; B.Sc. in Behavioral Sciences.</p></div></div>
       <div class="feature reveal d2"><span class="icon">{ipen}</span><div><h4>Scholar &amp; Author</h4><p>Adjunct faculty, peer reviewer for scholarly journals and lead chapter author in <em>The SAGE Handbook of Qualitative Research in the Asian Context</em> (2022).</p></div></div>
-      <div class="feature reveal d1"><span class="icon">{itv}</span><div><h4>International Television</h4><p>Guest on 3ABN Dare-to-Dream, leading to the 13-part prayer program <em>The Missing Peace</em>; a Blessings series on Hope Channel Kenya; an empowerment series on Destiny TV South Africa.</p></div></div>
+      <div class="feature reveal d1"><span class="icon">{itv}</span><div><h4>Television</h4><p>Two international networks: 3ABN Dare-to-Dream, where a guest appearance led to the 13-part prayer program <em>The Missing Peace</em>, and Hope Channel Kenya, with a series on Blessings. Plus an empowerment series on Destiny TV, a local network in South Africa.</p></div></div>
       <div class="feature reveal d2"><span class="icon">{iaward}</span><div><h4>Honors</h4><p>Honored by the Massachusetts House of Representatives, and named a Trailblazer in Caribbean women's leadership by the Society of Adventist Academic Professionals.</p></div></div>
       <div class="feature reveal d1"><span class="icon">{ipray}</span><div><h4>Prayer Educator</h4><p>Founder of the first online Certified Prayer Counselor class and the Spiritual Wellness Coaching movement.</p></div></div>
-      <div class="feature reveal d2"><span class="icon">{iglobe}</span><div><h4>Global Citizen</h4><p>A St. Lucian and Barbadian dual citizen who has lived in Trinidad and Tobago, the Philippines and the United States.</p></div></div>
+      <div class="feature reveal d2"><span class="icon">{iglobe}</span><div><h4>Global Citizen</h4><p>A citizen of St. Lucia, Barbados and the United States who has also lived in Trinidad and Tobago and the Philippines.</p></div></div>
     </div>
   </div>
 </section>
@@ -794,7 +837,7 @@ prayer = page_hero("Prayer", "Prayer is the assignment",
       <div class="timeline mt-40">
         <div class="tl-item"><h4>3ABN Dare-to-Dream Network</h4><p>A guest appearance on "How To Pray" led to <em>The Missing Peace</em>, a 13-part program on prayer.</p></div>
         <div class="tl-item"><h4>Hope Channel Kenya</h4><p>A series on Blessings headlined on the network.</p></div>
-        <div class="tl-item"><h4>Destiny TV South Africa</h4><p>An empowerment series for viewers across the region.</p></div>
+        <div class="tl-item"><h4>Destiny TV South Africa</h4><p>An empowerment series on this local South African network.</p></div>
       </div>
     </div>
     <div class="reveal d2">{video}</div>
@@ -1205,7 +1248,7 @@ write("speaking.html", "Speaking", "Invite Dr. Nadine Collins to speak at your c
 # BOOKS
 # ===============================================================
 books = page_hero("Books &amp; Publishing", "Books that make your prayer life go WOW",
-                  "Spirit-filled books on prayer, purpose and women's empowerment by best-selling author Dr. Nadine Collins.",
+                  "More than 20 published books on prayer, purpose and women's empowerment by best-selling author Dr. Nadine Collins.",
                   IMG["author_photo"], "Books", '<a class="btn btn-copper" href="%s" target="_blank" rel="noopener">Shop on Amazon</a><a class="btn btn-ghost-light" href="published.html">Write Your Book</a>' % L["amazon"]) + """
 <section class="section">
   <div class="container">
@@ -1238,20 +1281,68 @@ write("books.html", "Books", "Books on prayer, purpose and women's empowerment b
 # ===============================================================
 # MAGAZINE
 # ===============================================================
-mag_items = "".join("""<a class="mag reveal d{d}" href="{u}" target="_blank" rel="noopener">
-      <div class="mag-cover"><img src="{img}" alt="WOW Life magazine issue {n} cover" loading="lazy">{rib}</div>
-      <h4>Issue {n}</h4><span>{label}</span></a>""".format(d=k % 4 + 1, u=u, img=img, n=n, label=label, rib='<span class="ribbon">New</span>' if k == 0 else "")
-                    for k, (n, label, u, img) in enumerate(MAGAZINES))
-magazine = page_hero("WOW Life Movement", "WOW Life: Le Magazine F&eacute;minin",
-                     "Our digital international magazine for purpose-driven Christian women. Build successful businesses, brands and ministries aligned with God's will, and boldly embrace your true identity.",
-                     MAGAZINES[0][3], "WOW Life Magazine",
-                     '<a class="btn btn-copper" href="%s" target="_blank" rel="noopener">Read the Latest Issue</a><a class="btn btn-ghost-light" href="#issues">All Issues</a>' % MAGAZINES[0][2]) + """
-<section class="section" id="issues">
-  <div class="container">
-    <div class="section-head center reveal"><span class="eyebrow">The Archive</span><h2>14 issues of WOW</h2></div>
-    <div class="mag-grid">{items}</div>
+def mag_card(k, m):
+    n, label, link, cover, pages, local = m
+    year = label[-4:] if label[-4:].isdigit() else "Early"
+    if local:
+        actions = ('<button class="mag-read" data-reader="%s" data-issue="%d" data-title="WOW Life Issue %d &middot; %s">Read online</button>'
+                   '<a class="mag-dl" href="%s" download aria-label="Download Issue %d PDF" title="Download PDF">%s</a>') % (link, n, n, label, link, n, I["download"])
+        meta = "%s &middot; %d pages" % (label, pages)
+        cover_attr = 'data-reader="%s" data-issue="%d" data-title="WOW Life Issue %d &middot; %s" data-cursor="Read" role="button" tabindex="0" aria-label="Read Issue %d"' % (link, n, n, label, n)
+    else:
+        actions = '<a class="mag-read" href="%s" target="_blank" rel="noopener">Read on Yumpu</a>' % link
+        meta = "Archive edition"
+        cover_attr = ""
+    return """<article class="mag2 reveal d{d}" id="issue-{nn}" data-yr="{year}">
+      <div class="mag2-cover" {cover_attr}>
+        <img src="{cover}" alt="WOW Life magazine issue {n} cover" loading="lazy">
+        <span class="mag2-num">N&deg; {nn}</span>{rib}
+        <span class="mag2-peel"></span>
+      </div>
+      <div class="mag2-body"><h4>Issue {n}</h4><span>{meta}</span><div class="mag2-actions">{actions}</div></div>
+    </article>""".format(d=k % 4 + 1, nn="%02d" % n, n=n, year=year, cover=cover, meta=meta, actions=actions,
+                         rib='<span class="ribbon">New</span>' if k == 0 else "", cover_attr=cover_attr)
+
+years = []
+for m in MAGAZINES:
+    y = m[1][-4:] if m[1][-4:].isdigit() else "Early"
+    if y not in years:
+        years.append(y)
+chips = '<button class="chip active" data-filter="all">All issues</button>' + "".join('<button class="chip" data-filter="%s">%s</button>' % (y, y if y != "Early" else "2019 to 2020") for y in years)
+latest = MAGAZINES[0]
+def rd(m):
+    return 'data-reader="%s" data-issue="%d" data-title="WOW Life Issue %d &middot; %s"' % (m[2], m[0], m[0], m[1])
+magazine = """
+<section class="mag-hero">
+  <div class="grain"></div>
+  <div class="container mag-hero-grid">
+    <div class="mag-hero-copy">
+      <div class="breadcrumb"><a href="index.html">Home</a> &nbsp;/&nbsp; WOW Life Magazine</div>
+      <span class="eyebrow">WOW Life Movement</span>
+      <h1>WOW Life: <em>Le Magazine F&eacute;minin</em></h1>
+      <p class="lead">Our international digital magazine for purpose-driven Christian women. Build successful businesses, brands and ministries aligned with God's will, and boldly embrace your true identity.</p>
+      <div class="btn-row">
+        <button class="btn btn-copper" {r0}>Read Issue {ln} {arrow}</button>
+        <a class="btn btn-ghost-light" href="#issues">Browse the Archive</a>
+      </div>
+      <div class="mag-hero-facts"><div><strong>14</strong><span>Issues</span></div><div><strong>1,000+</strong><span>Pages of WOW</span></div><div><strong>Free</strong><span>To read</span></div></div>
+    </div>
+    <div class="mag-stack" data-cursor="Read">
+      <button class="stack-card s3" {r2} aria-label="Read Issue 12"><img src="{c12}" alt=""></button>
+      <button class="stack-card s2" {r1} aria-label="Read Issue 13"><img src="{c13}" alt=""></button>
+      <button class="stack-card s1" {r0} aria-label="Read Issue {ln}"><img src="{c14}" alt="WOW Life Issue {ln} cover"><span class="ribbon">New</span></button>
+    </div>
   </div>
 </section>
+
+<section class="section" id="issues">
+  <div class="container">
+    <div class="section-head center reveal"><span class="eyebrow">The Archive</span><h2>Every issue, <em>page by page</em></h2><p>Open any issue to read it right here, turning the pages like a real magazine, or download the PDF to keep.</p></div>
+    <div class="chips reveal" role="group" aria-label="Filter by year">{chips}</div>
+    <div class="mag2-grid">{items}</div>
+  </div>
+</section>
+
 <section class="section bg-cream">
   <div class="container book-options">
     <div class="book-option reveal d1"><span class="icon">{imag}</span><span class="dur">Subscribe</span><h3>Get Every Issue</h3><p>Receive each new issue in your inbox, free.</p><a class="btn btn-outline" href="#subscribe">Subscribe Free</a></div>
@@ -1260,7 +1351,10 @@ magazine = page_hero("WOW Life Movement", "WOW Life: Le Magazine F&eacute;minin"
   </div>
 </section>
 <div id="subscribe"></div>
-""".format(items=mag_items, imag=I["mag"], ipen=I["pen"], istar=I["star"]) + newsletter()
+""".format(items="".join(mag_card(k, m) for k, m in enumerate(MAGAZINES)), chips=chips, ln=latest[0],
+           r0=rd(MAGAZINES[0]), r1=rd(MAGAZINES[1]), r2=rd(MAGAZINES[2]),
+           c12=MAGAZINES[2][3], c13=MAGAZINES[1][3], c14=latest[3], arrow=I["arrow"],
+           imag=I["mag"], ipen=I["pen"], istar=I["star"]) + newsletter() + READER
 write("magazine.html", "WOW Life Magazine", "Read WOW Life: Le Magazine Féminin, the international digital magazine for purpose-driven Christian women.", magazine)
 
 # ===============================================================

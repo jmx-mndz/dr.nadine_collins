@@ -1092,3 +1092,12 @@ a:hover > .link-arrow::before, .link-arrow:hover::before, .card:hover .link-arro
 .legal li::marker { color: var(--copper); }
 .legal-meta { font-size: .74rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--copper); }
 .legal-note { margin-top: 60px; padding-top: 24px; border-top: 1px solid var(--line); font-size: .85rem; }
+
+/* Header alignment fix: wider header row so the CTA never overflows */
+.topbar .container, .site-header .nav-wrap { width: min(100% - 48px, 1560px); }
+.main-nav a, .nav-login, .nav-cta .btn { white-space: nowrap; }
+.nav-wrap { gap: 20px; }
+@media (min-width: 1201px) { .main-nav { flex: 1 1 auto; display: flex; justify-content: center; min-width: 0; } }
+.brand, .nav-cta { flex: 0 0 auto; }
+@media (max-width: 1720px) { .nav-login { display: none; } }
+.hero-video .hero-grid, .page-hero .container { width: min(100% - 48px, 1560px); }

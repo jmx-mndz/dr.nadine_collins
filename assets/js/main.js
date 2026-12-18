@@ -182,8 +182,8 @@
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         cio.unobserve(en.target);
-        var el = en.target, txt = el.textContent, m = txt.match(/^(\d+)(.*)$/);
-        if (!m) return;
+        var el = en.target.querySelector(".num") || en.target, txt = el.textContent, m = txt.match(/^(\d+)(.*)$/);
+        if (!m || el.children.length) return;
         var end = parseInt(m[1], 10), suffix = m[2], t0 = null;
         function step(ts) {
           if (!t0) t0 = ts;
